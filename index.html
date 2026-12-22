@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S.</title>
+  <style>
+    body { background: #0a0f1c; color: #00e5ff; font-family: monospace; display: flex; flex-direction: column; height: 95vh; margin: 0; padding: 15px; }
+    #log { flex: 1; overflow-y: auto; border: 1px solid #00e5ff; padding: 10px; margin-bottom: 10px; }
+    .row { display: flex; gap: 8px; }
+    input { flex: 1; background: #111a2e; color: #fff; border: 1px solid #00e5ff; padding: 10px; font-size: 16px; }
+    button { background: #00e5ff; color: #0a0f1c; border: none; padding: 10px 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="log"><div>JARVIS: Online and ready.</div></div>
+  <div class="row">
+    <input id="cmd" placeholder="Enter command..." />
+    <button onclick="send()">SEND</button>
+  </div>
+  <script>
+    function send() {
+      const input = document.getElementById('cmd');
+      const log = document.getElementById('log');
+      const text = input.value.trim();
+      if (!text) return;
+      log.innerHTML += `<div>YOU: ${text}</div>`;
+      let reply = "Command logged. AI module pending.";
+      if (text.toLowerCase().includes("time")) reply = "Current time is " + new Date().toLocaleTimeString();
+      log.innerHTML += `<div>JARVIS: ${reply}</div>`;
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
+
